@@ -46,7 +46,7 @@ python -m venv .venv
 pip install -r requirements.txt
 streamlit run app.py
 ```
-Then open http://localhost:8501 and upload `sample/messy_sales.xlsx` to try it.
+Then open http://localhost:8501 and click **Try with sample data**, or upload your own Excel/CSV file.
 
 ## Run the tests
 
@@ -60,14 +60,15 @@ The same tests run on GitHub Actions (Python 3.9 and 3.12) on every push.
 
 | File | Role |
 |---|---|
-| `app.py` | Streamlit UI that walks the user through the steps |
+| `app.py` | Streamlit dashboard: landing page, KPI cards and five tabs (Overview, Data quality, Key findings, Charts, Export) |
+| `.streamlit/config.toml` | App settings and the teal theme |
 | `core/cleaner.py` | Extract + clean, with a log of every change |
 | `core/profiler.py` | Column type and role detection |
 | `core/quality.py` | Data quality score and outlier detection |
 | `core/filters.py` | Date range and category filters |
 | `core/insights.py` | Key findings in plain English |
 | `core/recommender.py` | Chart scoring, insights, Power BI / Tableau mapping |
-| `core/charts.py` | Plotly previews |
+| `core/charts.py` | Plotly previews with a shared chart template that matches the app theme |
 | `core/exporters.py` | Excel package, CSV, M script, DAX, JSON |
 | `core/warehouse.py` | Star schema + SQLite database export |
 | `tests/` | pytest suite for every `core/` module |
@@ -79,6 +80,17 @@ The same tests run on GitHub Actions (Python 3.9 and 3.12) on every push.
 **SQL:** open the `.db` file in any SQLite tool (DB Browser for SQLite, DBeaver, `sqlite3`). Measures live in `fact_data`; each category column has a `dim_<name>` table and dates link to `dim_date` (year, quarter, month, weekday). The app shows the `CREATE TABLE` statements and an example join query.
 
 ## Changelog
+
+### v4.0 (dashboard redesign)
+- **Landing page**: headline, four step cards and a **Try with sample data** button, so anyone can see the app working without a file of their own
+- **Tabs instead of one long page**: Overview · Data quality · Key findings · Charts · Export, with a KPI row on top (rows, quality score, findings, charts) that updates with the filters
+- **Data quality tab**: quality score as a gauge with the original score marked, check breakdown as progress bars, a before/after view of the original vs cleaned data with changed columns highlighted, and the cleaning log
+- **Findings as cards** with a coloured label (Trend, Leader, Concentration, Relationship, Data note)
+- **Chart grid**: two-column chart cards with the signal score as a badge and the Power BI / Tableau mapping underneath
+- **Export cards**: each download explained in one line; downloading no longer reloads the page
+- **Look and feel**: custom teal theme, one Plotly template so every chart uses the same colours and clean axes, Material icons instead of emojis, dates shown as `YYYY-MM-DD`
+- **Sidebar**: app name, data source (change file / start over), filters, version and GitHub link
+- **Progress status** while a new file is processed, plus a toast when it's ready
 
 ### v3.0
 - **Data quality score**: 0–100 before vs after cleaning, broken down into completeness, consistency (numbers/dates stored as text, mixed date formats, inconsistent capitalisation), duplicates and stray spaces, with a list of every problem found

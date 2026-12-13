@@ -3,6 +3,7 @@ gatherUsageStats = false
 
 [client]
 showErrorDetails = "full"
+toolbarMode = "minimal"
 
 [server]
 headless = true
@@ -10,3 +11,20 @@ port = 8501
 enableCORS = false
 enableXsrfProtection = false
 maxUploadSize = 500
+
+[theme]
+base = "light"
+primaryColor = "#0D9488"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+linkColor = "#0F766E"
+font = "sans-serif"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#0D9488", "#6366F1", "#F59E0B", "#EC4899", "#0EA5E9", "#84CC16", "#8B5CF6", "#F97316"]
+
+[theme.sidebar]
+backgroundColor = "#F8FAFC"
