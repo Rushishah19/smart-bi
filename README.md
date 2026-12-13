@@ -54,7 +54,7 @@ Then open http://localhost:8501 and click **Try with sample data**, or upload yo
 pip install -r requirements-dev.txt
 pytest -q
 ```
-The same tests run on GitHub Actions (Python 3.9 and 3.12) on every push.
+The same tests run on GitHub Actions (Python 3.10 and 3.12) on every push.
 
 ## Project layout
 
